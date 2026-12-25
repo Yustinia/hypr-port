@@ -2,3 +2,13 @@
 .envrc
 
 .direnv/
+
+host/payload.bin
+host/*.img
+host/*.zip
+
+port/payload.bin
+port/*.img
+port/*.zip
+
+out/*.img
