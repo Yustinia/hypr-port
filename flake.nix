@@ -23,6 +23,10 @@
                     gopls
                     golangci-lint
                     # gofmt included in go
+
+                    bash-language-server
+                    shellcheck
+                    shfmt
                 ];
             };
         };

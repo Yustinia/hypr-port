@@ -2,16 +2,14 @@
 
 BIN_DIR=../bin/
 
-erofs_extract ()
-{
+erofs_extract() {
     "$BIN_DIR/extact.erofs" \
         -i "$IMAGE" \
         -o "$OUTPUT_DIR" \
         -x
 }
 
-make_ext4 ()
-{
+make_ext4() {
     "$BIN_DIR/make_ext4" \
         -J -T -1 \
         -S "$FILE_CONTEXT" \
@@ -23,15 +21,13 @@ make_ext4 ()
         "$IMAGE_DIR"
 }
 
-verify_e2fsck ()
-{
+verify_e2fsck() {
     "$BIN_DIR/e2fsck" \
         -f -y \
         "$IMAGE"
 }
 
-super_unpack() 
-{
+super_unpack() {
     local partition="${IMAGE}_a"
 
     "$BIN_DIR/lpunpack" \
@@ -40,11 +36,10 @@ super_unpack()
         "$OUTPUR_DIR" || return $?
 
     mv -f -- \
-       "$OUTPUT_DIR/${partition}.img" \
-       "$OUTPUT_DIR/${IMAGE}.img"
+        "$OUTPUT_DIR/${partition}.img" \
+        "$OUTPUT_DIR/${IMAGE}.img"
 }
 
-sparse_to_raw() 
-{
+sparse_to_raw() {
     "$BIN_DIR/simg2img" "$@"
 }
