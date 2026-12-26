@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 
-BIN_DIR=../bin/
+BIN_DIR="../bin"
 
 erofs_extract() {
-    "$BIN_DIR/extact.erofs" \
+    "${BIN_DIR}/extact.erofs" \
         -i "$IMAGE" \
         -o "$OUTPUT_DIR" \
         -x
 }
 
 make_ext4() {
-    "$BIN_DIR/make_ext4" \
+    "${BIN_DIR}/make_ext4" \
         -J -T -1 \
         -S "$FILE_CONTEXT" \
         -C "$FS_CONFIG" \
@@ -22,7 +22,7 @@ make_ext4() {
 }
 
 verify_e2fsck() {
-    "$BIN_DIR/e2fsck" \
+    "${BIN_DIR}/e2fsck" \
         -f -y \
         "$IMAGE"
 }
@@ -30,7 +30,7 @@ verify_e2fsck() {
 super_unpack() {
     local partition="${IMAGE}_a"
 
-    "$BIN_DIR/lpunpack" \
+    "${BIN_DIR}/lpunpack" \
         -p "$partition" \
         "$SUPER" \
         "$OUTPUR_DIR" || return $?
@@ -41,5 +41,19 @@ super_unpack() {
 }
 
 sparse_to_raw() {
-    "$BIN_DIR/simg2img" "$@"
+    "${BIN_DIR}/simg2img" "$@"
+}
+
+fs_config(){
+    "${BIN_DIR}/gen_fs-config" \
+        -p "$IMAGE_DIR" \
+        -c "$IMAGE_CONF"
+}
+
+file_context() {
+    "${BIN_DIR}/gen_file-contexts" \
+        -a \
+        -f ext4 \
+        -p "$IMAGE_DIR" \
+        -c "$IMAGE_CONF"
 }
