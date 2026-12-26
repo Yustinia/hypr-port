@@ -27,6 +27,8 @@
                     bash-language-server
                     shellcheck
                     shfmt
+
+                    prettier
                 ];
             };
         };

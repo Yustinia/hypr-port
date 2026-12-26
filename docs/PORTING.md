@@ -46,18 +46,18 @@ These images would typically be in EROFS.
 
 7. Merge the following port directories:
 
-   - Port `/mi_ext/product` → Port `/product`
-   - Port `/mi_ext/system` → Port `/system`
-   - Port `/mi_ext/system_ext` → Port `/system_ext`
+    - Port `/mi_ext/product` → Port `/product`
+    - Port `/mi_ext/system` → Port `/system`
+    - Port `/mi_ext/system_ext` → Port `/system_ext`
 
 8. Merge port `/mi_ext/vendor` to host `/vendor`.
 
 9. Add host screen density props from `/product/etc/build.prop` to port `/product/etc/build.prop`:
 
-   ```properties
-   ro.sf.lcd_density=440
-   persist.miui.density_v2=440
-   ```
+    ```properties
+    ro.sf.lcd_density=440
+    persist.miui.density_v2=440
+    ```
 
 10. Merge port `/product/pangu/system` to port `/system`.
 
@@ -71,10 +71,10 @@ The following operations are overwrites (`@`):
 
 2. Copy the following host `/product/overlay/` files to port `/product/overlay/`:
 
-   - `AospFrameworkResOverlay`
-   - `DevicesAndroidOverlay`
-   - `DevicesOverlay`
-   - `MiuiFrameworkResOverlay`
+    - `AospFrameworkResOverlay`
+    - `DevicesAndroidOverlay`
+    - `DevicesOverlay`
+    - `MiuiFrameworkResOverlay`
 
 3. Copy host `/product/app/Biometric` to port `/product/app`.
 

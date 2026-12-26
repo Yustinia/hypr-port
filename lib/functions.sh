@@ -3,7 +3,7 @@
 BIN_DIR="../bin"
 
 erofs_extract() {
-    "${BIN_DIR}/extact.erofs" \
+    "${BIN_DIR}/extract.erofs" \
         -i "$IMAGE" \
         -o "$OUTPUT_DIR" \
         -x
@@ -44,7 +44,7 @@ sparse_to_raw() {
     "${BIN_DIR}/simg2img" "$@"
 }
 
-fs_config(){
+fs_config() {
     "${BIN_DIR}/gen_fs-config" \
         -p "$IMAGE_DIR" \
         -c "$IMAGE_CONF"

@@ -1,0 +1,3 @@
+create a directory prefixed as `host_*` or `port_*` to indicate which device.
+
+understand that the prefixing is enforced, otherwise the program will fail to find it.
