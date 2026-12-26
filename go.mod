@@ -1,3 +1,3 @@
-module github.com/Yustinia/hyprport
+module github.com/Yustinia/hypr-port
 
 go 1.27.4
