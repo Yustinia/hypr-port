@@ -1,6 +1,7 @@
 .env
 .envrc
 
+.vscode/
 .direnv/
 
 host/payload.bin
