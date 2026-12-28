@@ -29,6 +29,8 @@
                     shfmt
 
                     prettier
+
+                    tombi
                 ];
             };
         };
