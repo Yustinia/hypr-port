@@ -13,3 +13,6 @@ port/*.img
 port/*.zip
 
 out/*.img
+
+work/host_*
+work/port_*
