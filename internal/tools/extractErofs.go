@@ -8,8 +8,8 @@ type ErofsConfig struct {
 func ExtractErofs(binary string, config ErofsConfig) error {
 	return Executor(
 		binary,
-		config.Image,
-		config.OutputDir,
+		"-i", config.Image,
+		"-o", config.OutputDir,
 		"-x",
 	)
 }
