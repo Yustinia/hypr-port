@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 )
 
 type binaryConfig struct {
@@ -35,4 +36,33 @@ func GetBinaries() (binaryConfig, error) {
 		Simg2Img:      filepath.Join(binDir, "simg2img"),
 		Lpunpack:      filepath.Join(binDir, "lpunpack"),
 	}, nil
+}
+
+func (binaries binaryConfig) Check() error {
+	paths := []string{
+		binaries.E2FSCK,
+		binaries.ExtractEROFS,
+		binaries.FileContext,
+		binaries.FSConfig,
+		binaries.MakeEXT4,
+		binaries.PayloadDumper,
+		binaries.Simg2Img,
+		binaries.Lpunpack,
+	}
+
+	var unusable []string
+
+	for _, path := range paths {
+		info, err := os.Stat(path)
+
+		if err != nil || info.IsDir() || info.Mode().Perm()&0o111 == 0 {
+			unusable = append(unusable, path)
+		}
+
+		if len(unusable) > 0 {
+			return fmt.Errorf("missing or not executable: %s", strings.Join(unusable, ", "))
+		}
+	}
+
+	return nil
 }
