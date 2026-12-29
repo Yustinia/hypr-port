@@ -31,7 +31,7 @@ func SparseToRaw(binary string, config ConfigSparseRaw) error {
 	)
 }
 
-func isSparseImage(path string) (bool, error) {
+func IsSparseImage(path string) (bool, error) {
 	file, err := os.Open(path)
 	if err != nil {
 		return false, err
