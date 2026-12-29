@@ -3,7 +3,6 @@ package preflight
 import (
 	"errors"
 	"fmt"
-	"image"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -67,7 +66,7 @@ func findImages(dir string, partitions []string) ([]string, error) {
 	return images, nil
 }
 
-func DetectInput(dir string, partitions []string) (InputType, err) {
+func DetectInput(dir string, partitions []string) (InputType, error) {
 	var found []InputType
 
 	hasPayload, err := exists(filepath.Join(dir, "payload.bin"))
@@ -112,10 +111,10 @@ func DetectInput(dir string, partitions []string) (InputType, err) {
 	if len(found) > 1 {
 		names := make([]string, len(found))
 		for i, inputType := range found {
-			names[i] string(inputType)
+			names[i] = string(inputType)
 		}
 
-		return "", fmt.Errorf("more than one kind of input, keep only one: %s",  strings.Join(names, ", "))
+		return "", fmt.Errorf("more than one kind of input, keep only one: %s", strings.Join(names, ", "))
 	}
 
 	return found[0], nil
