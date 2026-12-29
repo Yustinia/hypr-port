@@ -12,7 +12,7 @@ type ConfigSparseRaw struct {
 
 func SparseToRaw(binary string, config ConfigSparseRaw) error {
 	for _, image := range config.SparseImages {
-		sparse, err := isSparseImage(image)
+		sparse, err := IsSparseImage(image)
 
 		if err != nil {
 			return fmt.Errorf("checking image %s: %w", image, err)
@@ -31,7 +31,7 @@ func SparseToRaw(binary string, config ConfigSparseRaw) error {
 	)
 }
 
-func isSparseImage(path string) (bool, error) {
+func IsSparseImage(path string) (bool, error) {
 	file, err := os.Open(path)
 	if err != nil {
 		return false, err
