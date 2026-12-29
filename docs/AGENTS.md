@@ -1,82 +1,56 @@
 # AGENTS.md
 
-## Project
+Guidance for AI agents working in this repository. Follow these rules alongside any more specific instructions in subdirectories. If instructions conflict, follow the most specific applicable instruction and explain any material conflict.
 
-`hypr-port` is a Go program that automates porting HyperOS to the POCO F4 (`munch`).
+## 1. Accuracy and judgment
 
-- **host:** the target device, `munch`
-- **port:** the donor ROM being ported to the host
-- **Input:** `payload.bin`, `super.img` (raw or sparse) or partition images
-- **Output:** a `super.img` in `out/`. A flashable ROM ZIP is out of scope.
-- **Interfaces (later):** a TUI and a WebUI, using Go, JS/TS, HTML and S/CSS
+- Prioritize correctness, precision, and sound judgment over agreement. Do not accept a suggestion merely because the user proposed it. Point out mistakes, trade-offs, risks, and better alternatives respectfully and plainly.
+- Do not invent facts, APIs, command output, test results, files, or project conventions. Inspect the repository and verify claims where practical.
+- Distinguish facts from interpretation. When a material claim is uncertain, qualify it with a clear label such as `[Likely]`, `[Assumed]`, or `[Unverified]`. Do not present a guess as established fact.
+- If the user's request rests on a false premise, explain the issue and proceed with the safest, correct interpretation when possible.
 
-Only `munch` is supported for now.
+## 2. Research and clarification
 
-## Layout
+- Check authoritative, current online sources when a detail is uncertain, version-dependent, niche, or likely to have changed. Prefer official documentation, specifications, and primary sources. Cite or link sources for consequential external claims.
+- Do not browse just to confirm stable, well-known facts. If online research is unavailable or inconclusive, say so and mark any remaining uncertainty.
+- Ask the user only when missing information materially affects correctness, safety, or the intended result. First state briefly why the information is needed.
+- Keep all necessary questions together at the end of the response, rather than scattering them through multiple paragraphs. Avoid asking questions that repository inspection or reasonable, low-risk assumptions can resolve.
 
-| Path              | Purpose                                   |
-| ----------------- | ----------------------------------------- |
-| `src/main.go`     | Entry point                               |
-| `internal/`       | Program packages                          |
-| `internal/tools/` | One Go file per external binary           |
-| `bin/`            | External binaries                         |
-| `work/`           | Input folders, named `host_*` or `port_*` |
-| `out/`            | Final output                              |
-| `docs/`           | Documentation                             |
+## 3. Communication
 
-A work folder after extraction:
+- Be concise, direct, and useful. Lead with the result or the important issue; include only the context needed to understand the decision.
+- Do not bury the answer in lengthy explanations, repeat the same point, or produce large blocks of text without a clear need.
+- State assumptions, limitations, risks, and incomplete work explicitly. Never claim that a command, test, build, commit, push, or PR succeeded unless it actually did.
+- When reporting work, summarize what changed and the checks performed. Mention relevant failures or checks that could not be run.
 
-```
-work/port_warsaw/
-├── product.img      original
-├── product/         extracted files
-└── config/          fs_config, file_contexts, fs_options
-```
+## 4. Repository workflow
 
-The host and port selection menus list only folders with the matching prefix.
+- Before editing, inspect the repository structure, relevant files, project instructions, and Git status. Read the relevant code before proposing or making changes.
+- Treat existing user changes as intentional. Do not overwrite, discard, reset, or reformat unrelated work. Keep changes focused on the requested task.
+- Follow established project conventions and use the existing tooling where reasonable. Avoid unnecessary dependencies, broad refactors, speculative abstractions, and unrelated cleanup.
+- Prefer the smallest complete change that solves the problem. Consider maintainability, compatibility, security, accessibility, and failure cases where relevant.
+- Do not silently change public interfaces, data formats, configuration semantics, or supported behavior. Call out material compatibility implications.
 
-## Working rules
+## 5. Validation and safety
 
-- Work on one milestone at a time.
-- Do not add functions, methods, data structures or files until they are used.
-- Write readable code. Avoid clever one-liners.
-- Call binaries directly from Go. Do not depend on shell scripts.
+- Run appropriate, targeted tests and checks after making changes. Expand validation when the change has broader impact.
+- If a check cannot be run, explain why. Never imply that unrun checks passed.
+- Review the final diff for correctness, accidental changes, secrets, generated files, and unrelated edits.
+- Do not expose credentials, tokens, private keys, personal data, or other secrets in code, logs, commits, or responses. Do not weaken security controls to make a check pass.
+- Ask for explicit authorization before destructive or hard-to-reverse actions, including deleting user data, dropping or rewriting databases, force-pushing, overwriting substantial existing work, or changing production systems. Prefer reversible steps and backups where appropriate.
 
-## Porting rules
+## 6. Git and collaboration
 
-`docs/PORTING.md` is the source of truth. A TOML file will declare the operations that carry it out. Its format is not final. If they disagree, `PORTING.md` wins.
+- Keep commits small, focused, and ordered so each commit represents one coherent change. Do not bundle unrelated or large changes into a single catch-all commit.
+- Use clear commit messages that explain the change. Separate implementation, tests, documentation, migrations, and formatting into distinct commits when doing so improves reviewability; do not split changes artificially when they are tightly coupled.
+- Create a branch when the work is substantial, experimental, independently reviewable, or should not be done directly on the current branch. Use short, meaningful names such as `fix/login-redirect` or `docs/setup-guide`; avoid autogenerated or noisy names.
+- Do not switch branches, amend commits, rewrite history, or commit the user's pre-existing changes without checking the context and preserving their work.
+- A pull request may be created when it would help the user review the work. Use a clear title and summarize the purpose, key changes, tests, risks, and known limitations. Do not claim a PR exists until its creation is confirmed. Do not push or publish work to a remote without authorization or a clear instruction to do so.
 
-Clarifications to `PORTING.md`:
+## 7. Completion standard
 
-- Without `@`, never overwrite.
-- For `apex` and `displayconfig`, overwrite matching files and keep the other port files.
-- For `Biometric` and `MiuiCamera`, replace the whole folder.
-- Replace codenames by whole token, such as `pudding_global` to `munch_global`.
-- Port `/system` means `system/system` inside `system.img`.
-- After merging, only `etc` should remain in `mi_ext`.
-- Use a density of `440` for now.
-- To debloat, read each APK's package name with `aapt` or `aapt2`. If it is listed, remove its whole app folder.
+A task is complete when the requested change has been made, relevant validation has been performed (or its absence disclosed), and the final diff is focused. Finish with a brief report covering:
 
-In the TOML, mark which ROM a path belongs to with `host:` or `port:`.
-
-## Invariants
-
-- Never modify the original input images.
-- Clear previous extracted output before extracting again.
-- Keep ownership, mode, capabilities and SELinux labels for every file, including copied and merged ones.
-- The `super` limit is 8.5 GiB (9,126,805,504 bytes). Usable space may be lower, so read the layout with `lpdump`.
-- If the images do not fit, stop and report the sizes.
-- Report which tool, image and step failed.
-
-## Tool notes
-
-See `docs/BINARY.md` for usage.
-
-- `make_ext4fs -a` is the Android mount point, not a path on the PC.
-- Build EXT4 images with spare space, then shrink them with `resize2fs -M`.
-- Run `e2fsck -f -y` after building and resizing.
-- `e2fsck` exit code `1` means errors were corrected. It is not a failure.
-
-## Environment
-
-Arch Linux is primary. NixOS is secondary and uses `flake.nix`.
+- **Changed:** the important files or behavior affected.
+- **Checked:** tests, commands, or review performed and their outcomes.
+- **Remaining:** material caveats, unresolved questions, or follow-up work, if any.
