@@ -14,8 +14,8 @@ func PayloadDumper(binary string, config PayloadConfig) error {
 
 	return Executor(
 		binary,
-		config.InputFile,
 		"-p", partitions,
 		"-o", config.OutputDir,
+		config.InputFile,
 	)
 }
