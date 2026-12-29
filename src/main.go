@@ -52,7 +52,6 @@ func checkInput(dir string, partitions []string) (preflight.InputType, error) {
 		return "", err
 	}
 
-	// Other input types can only be checked after unpacking.
 	if inputType == preflight.InputImages {
 		if err := preflight.CheckImages(dir, partitions); err != nil {
 			return "", err
@@ -106,16 +105,24 @@ func run() error {
 		Lpunpack:      binaries.Lpunpack,
 	}
 
-	// Each ROM is unpacked and then extracted before moving to the next,
-	// so that fewer images are on disk at the same time.
 	roms := []struct {
 		name       string
 		dir        string
 		inputType  preflight.InputType
 		partitions []string
 	}{
-		{"host", opts.HostDir, hostInput, preflight.HostParts},
-		{"port", opts.PortDir, portInput, preflight.PortParts},
+		{
+			name:       "host",
+			dir:        opts.HostDir,
+			inputType:  hostInput,
+			partitions: preflight.HostParts,
+		},
+		{
+			name:       "port",
+			dir:        opts.PortDir,
+			inputType:  portInput,
+			partitions: preflight.PortParts,
+		},
 	}
 
 	for _, rom := range roms {
@@ -129,10 +136,9 @@ func run() error {
 		}
 
 		err = extract.Extract(binaries.ExtractEROFS, extract.Config{
-			Dir:        rom.dir,
-			ImageDir:   imageDir,
-			Partitions: rom.partitions,
-			// Loose images belong to the user and are never removed.
+			Dir:          rom.dir,
+			ImageDir:     imageDir,
+			Partitions:   rom.partitions,
 			RemoveImages: rom.inputType != preflight.InputImages,
 		})
 		if err != nil {
