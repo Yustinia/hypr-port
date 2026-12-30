@@ -44,7 +44,8 @@ func GenerateFileContext(binary string, config ConfigFileContext) error {
 
 	return Executor(
 		binary,
-		"-a", config.Format,
+		"-a",
+		"-f", config.Format,
 		"-p", config.ExtractDir,
 		"-c", config.ConfigDir,
 	)
