@@ -7,30 +7,29 @@ import (
 	"path/filepath"
 
 	"github.com/Yustinia/hypr-port/internal/file"
-	"github.com/Yustinia/hypr-port/internal/tools"
+	"github.com/Yustinia/hypr-port/internal/wrapper"
 )
 
 type Config struct {
-	Dir          string
-	ImageDir     string
-	Partitions   []string
-	RemoveImages bool
+	Directory      string
+	ImageDirectory string
+	Partitions     []string
 }
 
-func checkOutput(outputDir string, partition string) error {
-	if err := file.CheckDirectory(filepath.Join(outputDir, partition)); err != nil {
+func checkExtractionOutput(outputDir string, partition string) error {
+	if err := file.ValidateDirectory(filepath.Join(outputDir, partition)); err != nil {
 		return err
 	}
 
 	for _, suffix := range []string{
 		"_fs_config",
 		"_file_contexts",
-		"_fs_options",
+		"_fs_optionts",
 	} {
 		path := filepath.Join(outputDir, "config", partition+suffix)
 
 		if _, err := os.Stat(path); err != nil {
-			return fmt.Errorf("missing config file: %w", err)
+			return fmt.Errorf("missing config file: %w", path, err)
 		}
 	}
 
@@ -38,10 +37,9 @@ func checkOutput(outputDir string, partition string) error {
 }
 
 func Extract(binary string, config Config) error {
-	outputDir := filepath.Join(config.Dir, "extracted")
-
+	outputDir := filepath.Join(config.Directory, "extract")
 	if err := os.RemoveAll(outputDir); err != nil {
-		return fmt.Errorf("clearing %s: %w", outputDir, err)
+		return fmt.Errorf("cleaning %s: %w", outputDir, err)
 	}
 
 	if err := os.MkdirAll(outputDir, 0o755); err != nil {
@@ -49,11 +47,11 @@ func Extract(binary string, config Config) error {
 	}
 
 	for _, partition := range config.Partitions {
-		image := filepath.Join(config.ImageDir, partition+".img")
+		image := filepath.Join(config.ImageDirectory, partition+".img")
 
 		log.Printf("extracting %s", image)
 
-		err := tools.ExtractErofs(binary, tools.ErofsConfig{
+		err := wrapper.ExtractErofs(binary, wrapper.ConfigErofs{
 			Image:     image,
 			OutputDir: outputDir,
 		})
@@ -61,20 +59,8 @@ func Extract(binary string, config Config) error {
 			return fmt.Errorf("extracting %s: %w", image, err)
 		}
 
-		if err := checkOutput(outputDir, partition); err != nil {
+		if err := checkExtractionOutput(outputDir, partition); err != nil {
 			return fmt.Errorf("extracting %s: %w", image, err)
-		}
-
-		if config.RemoveImages {
-			if err := os.Remove(image); err != nil {
-				return fmt.Errorf("removing %s: %w", image, err)
-			}
-		}
-	}
-
-	if config.RemoveImages {
-		if err := os.Remove(config.ImageDir); err != nil {
-			return fmt.Errorf("removing %s: %w", config.ImageDir, err)
 		}
 	}
 

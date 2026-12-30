@@ -1,16 +1,21 @@
-package tools
+package wrapper
 
 import (
 	"fmt"
 	"os"
+	"path/filepath"
+
+	"github.com/Yustinia/hypr-port/internal/execution"
 )
 
 type ConfigSparseRaw struct {
 	SparseImages []string
-	OutputRaw    string
+	OutputDir    string
 }
 
 func SparseToRaw(binary string, config ConfigSparseRaw) error {
+	superRaw := filepath.Join(config.OutputDir, "super_raw.img")
+
 	for _, image := range config.SparseImages {
 		sparse, err := IsSparseImage(image)
 
@@ -23,9 +28,9 @@ func SparseToRaw(binary string, config ConfigSparseRaw) error {
 		}
 	}
 
-	fullArgs := append(config.SparseImages, config.OutputRaw)
+	fullArgs := append(config.SparseImages, superRaw)
 
-	return Executor(
+	return execution.Executor(
 		binary,
 		fullArgs...,
 	)

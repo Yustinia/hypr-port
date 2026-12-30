@@ -1,25 +1,27 @@
-package tools
+package wrapper
 
 import (
 	"fmt"
 	"os"
 	"path/filepath"
+
+	"github.com/Yustinia/hypr-port/internal/execution"
 )
 
 type ConfigSuper struct {
-	Super     string
-	Partition []string
-	OutputDir string
+	SuperInput string
+	Partitions []string
+	OutputDir  string
 }
 
 func SuperUnpack(binary string, config ConfigSuper) error {
-	for _, partition := range config.Partition {
+	for _, partition := range config.Partitions {
 		partitionSuffix := partition + "_a"
 
-		if err := Executor(
+		if err := execution.Executor(
 			binary,
 			"-p", partitionSuffix,
-			config.Super,
+			config.SuperInput,
 			config.OutputDir,
 		); err != nil {
 			return err

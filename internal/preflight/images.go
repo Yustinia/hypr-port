@@ -6,22 +6,21 @@ import (
 	"strings"
 )
 
-func CheckImages(dir string, partitions []string) error {
-	images, err := findImages(dir, partitions)
+func CheckMissingImages(dir string, partitions []string) error {
+	images, err := findPartitionImages(dir, partitions)
 	if err != nil {
 		return err
 	}
 
-	var missing []string
-
+	var missingImages []string
 	for _, partition := range partitions {
 		if !slices.Contains(images, partition) {
-			missing = append(missing, partition+".img")
+			missingImages = append(missingImages, partition+".img")
 		}
 	}
 
-	if len(missing) > 0 {
-		return fmt.Errorf("missing images: %s", strings.Join(missing, ", "))
+	if len(missingImages) > 0 {
+		return fmt.Errorf("missing images: %s", strings.Join(missingImages, ", "))
 	}
 
 	return nil

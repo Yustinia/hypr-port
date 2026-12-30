@@ -1,20 +1,21 @@
 package file
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
 )
 
-func CheckDirectory(path string) error {
+func ValidateDirectory(path string) error {
 	info, err := os.Stat(path)
 	if err != nil {
-		if os.IsNotExist(err) {
-			return fmt.Errorf("directory does not exist: %s", path)
+		if errors.Is(err, os.ErrNotExist) {
+			return fmt.Errorf("%s does not exist: %w", path, err)
 		}
 
-		return fmt.Errorf("checking directory %s: %w", path, err)
+		return fmt.Errorf("checking %s: %v", path, err)
 	}
 
 	if !info.IsDir() {
@@ -24,7 +25,7 @@ func CheckDirectory(path string) error {
 	return nil
 }
 
-func CheckDirPrefix(path string, prefix string) error {
+func ValidateDirectoryPrefix(path string, prefix string) error {
 	fullPath, err := filepath.Abs(path)
 	if err != nil {
 		return fmt.Errorf("resolving %s: %w", path, err)
