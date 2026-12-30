@@ -24,12 +24,12 @@ func checkExtractionOutput(outputDir string, partition string) error {
 	for _, suffix := range []string{
 		"_fs_config",
 		"_file_contexts",
-		"_fs_optionts",
+		"_fs_options",
 	} {
 		path := filepath.Join(outputDir, "config", partition+suffix)
 
 		if _, err := os.Stat(path); err != nil {
-			return fmt.Errorf("missing config file: %w", path, err)
+			return fmt.Errorf("missing config file: %w", err)
 		}
 	}
 
