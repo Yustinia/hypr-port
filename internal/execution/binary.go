@@ -60,6 +60,7 @@ func (binaries configExecutables) Check() error {
 
 		if err != nil || info.IsDir() || info.Mode().Perm()&0o111 == 0 {
 			unusable = append(unusable, path)
+			continue
 		}
 
 		if len(unusable) > 0 {
