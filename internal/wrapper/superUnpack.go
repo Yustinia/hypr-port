@@ -10,12 +10,12 @@ import (
 
 type ConfigSuper struct {
 	SuperInput string
-	Partition  []string
+	Partitions []string
 	OutputDir  string
 }
 
 func SuperUnpack(binary string, config ConfigSuper) error {
-	for _, partition := range config.Partition {
+	for _, partition := range config.Partitions {
 		partitionSuffix := partition + "_a"
 
 		if err := execution.Executor(
