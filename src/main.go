@@ -11,6 +11,7 @@ import (
 	"github.com/Yustinia/hypr-port/internal/file"
 	"github.com/Yustinia/hypr-port/internal/model"
 	"github.com/Yustinia/hypr-port/internal/preflight"
+	"github.com/Yustinia/hypr-port/internal/repack"
 	"github.com/Yustinia/hypr-port/internal/unpack"
 )
 
@@ -97,6 +98,13 @@ func run() error {
 		Lpunpack:      binaries.Lpunpack,
 	}
 
+	repackBinaries := repack.RepackSet{
+		MakeExt4:       binaries.MakeExt4,
+		GenFileContext: binaries.GenFileContext,
+		GenFSConfig:    binaries.GenFSConfig,
+		Resize2fs:      binaries.Resize2fs,
+	}
+
 	// define rom components
 	roms := []struct {
 		name       string
@@ -130,7 +138,7 @@ func run() error {
 			return fmt.Errorf("%s: %w", rom.name, err)
 		}
 
-		err = extract.Extract(binaries.ExtractErofs, extract.Config{
+		extractDir, err := extract.Extract(binaries.ExtractErofs, extract.Config{
 			Directory:      rom.directory,
 			ImageDirectory: imageDirectory,
 			Partitions:     rom.partitions,
@@ -138,6 +146,12 @@ func run() error {
 		if err != nil {
 			return fmt.Errorf("%s: %w", rom.name, err)
 		}
+
+		_, err = repack.Repack(repackBinaries, repack.Config{
+			Directory:      rom.directory,
+			ImageOutputDir: extractDir,
+			Partitions:     rom.partitions,
+		})
 	}
 
 	return nil
