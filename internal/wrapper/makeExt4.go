@@ -16,7 +16,7 @@ type ConfigExt4 struct {
 	OutputName       string
 }
 
-func ExtractExt4(binary string, config ConfigExt4) error {
+func MakeExt4(binary string, config ConfigExt4) error {
 	return execution.Executor(
 		binary,
 		"-J", "-T", "-1",
