@@ -44,6 +44,9 @@ func Repack(binary RepackSet, config Config) (string, error) {
 		fsConfig := filepath.Join(config.ImageOutputDir, "config", partition+"_fs_config")
 
 		log.Printf("repacking %s", imageDir)
+		log.Printf("image size: %d", imageSize)
+		log.Printf("%s_file_context: %s", partition, fileContext)
+		log.Printf("%s_fs_config: %s", partition, fsConfig)
 
 		err = wrapper.MakeExt4(
 			binary.MakeExt4,
