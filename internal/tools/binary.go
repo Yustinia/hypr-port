@@ -16,6 +16,7 @@ type binaryConfig struct {
 	PayloadDumper string
 	Simg2Img      string
 	Lpunpack      string
+	Resize2fs     string
 }
 
 func GetBinaries() (binaryConfig, error) {
@@ -35,6 +36,7 @@ func GetBinaries() (binaryConfig, error) {
 		PayloadDumper: filepath.Join(binDir, "payload-dumper-go"),
 		Simg2Img:      filepath.Join(binDir, "simg2img"),
 		Lpunpack:      filepath.Join(binDir, "lpunpack"),
+		Resize2fs:     filepath.Join(binDir, "resize2fs"),
 	}, nil
 }
 
@@ -48,6 +50,7 @@ func (binaries binaryConfig) Check() error {
 		binaries.PayloadDumper,
 		binaries.Simg2Img,
 		binaries.Lpunpack,
+		binaries.Resize2fs,
 	}
 
 	var unusable []string
