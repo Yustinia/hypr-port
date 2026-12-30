@@ -8,21 +8,6 @@ import (
 	"strings"
 )
 
-var (
-	HostPartitions = []string{
-		"odm",
-		"vendor",
-		"product",
-		"system_ext",
-	}
-	PortPartitions = []string{
-		"product",
-		"system_ext",
-		"system",
-		"mi_ext",
-	}
-)
-
 type InputType string
 
 const (
