@@ -69,9 +69,9 @@ func Unpack(binary UnpackSet, config Config) (string, error) {
 		return "", fmt.Errorf("clearing %s: %w", outputDir, err)
 	}
 
-	if config.InputType == preflight.InputPartitions {
-		return config.Directory, nil
-	}
+	// if config.InputType == preflight.InputPartitions {
+	// 	return config.Directory, nil
+	// }
 
 	if err := os.MkdirAll(outputDir, 0o755); err != nil {
 		return "", fmt.Errorf("creating %s: %w", outputDir, err)
