@@ -46,7 +46,7 @@ func run() error {
 
 	// establish directories
 	workHost := filepath.Join(wd, "work", "host_munch")
-	workPort := filepath.Join(wd, "work", "port_fuxi")
+	workPort := filepath.Join(wd, "work", "port_munch")
 	outputDir := filepath.Join(wd, "out")
 
 	// set options
