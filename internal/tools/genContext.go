@@ -1,45 +1,37 @@
 package tools
 
-import "github.com/Yustinia/hypr-port/internal/file"
+import (
+	"fmt"
+
+	"github.com/Yustinia/hypr-port/internal/file"
+)
 
 type ConfigFS struct {
 	ExtractDir string
-	ConfigDir  string
+	ConfigFile string
 }
 
 type ConfigFileContext struct {
 	Format     string
 	ExtractDir string
-	ConfigDir  string
-}
-
-func checkExtractConfigDir(configDir string, extractDir string) error {
-	if err := file.CheckDirectory(configDir); err != nil {
-		return err
-	}
-
-	if err := file.CheckDirectory(extractDir); err != nil {
-		return err
-	}
-
-	return nil
+	ConfigFile string
 }
 
 func GenerateFSConfig(binary string, config ConfigFS) error {
-	if err := checkExtractConfigDir(config.ConfigDir, config.ExtractDir); err != nil {
-		return err
+	if err := file.CheckDirectory(config.ExtractDir); err != nil {
+		return fmt.Errorf("directory at %s: %w", config.ExtractDir, err)
 	}
 
 	return Executor(
 		binary,
 		"-p", config.ExtractDir,
-		"-c", config.ConfigDir,
+		"-c", config.ConfigFile,
 	)
 }
 
 func GenerateFileContext(binary string, config ConfigFileContext) error {
-	if err := checkExtractConfigDir(config.ConfigDir, config.ExtractDir); err != nil {
-		return err
+	if err := file.CheckDirectory(config.ExtractDir); err != nil {
+		return fmt.Errorf("directory at %s: %w", config.ExtractDir, err)
 	}
 
 	return Executor(
@@ -47,6 +39,6 @@ func GenerateFileContext(binary string, config ConfigFileContext) error {
 		"-a",
 		"-f", config.Format,
 		"-p", config.ExtractDir,
-		"-c", config.ConfigDir,
+		"-c", config.ConfigFile,
 	)
 }
