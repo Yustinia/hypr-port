@@ -1,6 +1,7 @@
 package model
 
 var HostPartitions = []string{
+	"mi_ext",
 	"odm",
 	"vendor",
 	"product",
