@@ -36,14 +36,14 @@ func checkExtractionOutput(outputDir string, partition string) error {
 	return nil
 }
 
-func Extract(binary string, config Config) error {
+func Extract(binary string, config Config) (string, error) {
 	outputDir := filepath.Join(config.Directory, "extract")
 	if err := os.RemoveAll(outputDir); err != nil {
-		return fmt.Errorf("cleaning %s: %w", outputDir, err)
+		return "", fmt.Errorf("cleaning %s: %w", outputDir, err)
 	}
 
 	if err := os.MkdirAll(outputDir, 0o755); err != nil {
-		return fmt.Errorf("creating %s: %w", outputDir, err)
+		return "", fmt.Errorf("creating %s: %w", outputDir, err)
 	}
 
 	for _, partition := range config.Partitions {
@@ -56,13 +56,13 @@ func Extract(binary string, config Config) error {
 			OutputDir: outputDir,
 		})
 		if err != nil {
-			return fmt.Errorf("extracting %s: %w", image, err)
+			return "", fmt.Errorf("extracting %s: %w", image, err)
 		}
 
 		if err := checkExtractionOutput(outputDir, partition); err != nil {
-			return fmt.Errorf("extracting %s: %w", image, err)
+			return "", fmt.Errorf("extracting %s: %w", image, err)
 		}
 	}
 
-	return nil
+	return outputDir, nil
 }
