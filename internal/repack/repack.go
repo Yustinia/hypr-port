@@ -23,6 +23,21 @@ type RepackSet struct {
 	Resize2fs      string
 }
 
+func calculateImageSize(directorySize uint64) uint64 {
+	const (
+		headroomPercent = 15
+		minimumHeadroom = 16 * 1024 * 1024 // 16MiB
+	)
+
+	headroom := directorySize * headroomPercent / 100
+
+	if headroom < minimumHeadroom {
+		headroom = minimumHeadroom
+	}
+
+	return directorySize + headroom
+}
+
 func Repack(binary RepackSet, config Config) (string, error) {
 	outputDir := filepath.Join(config.Directory, "repack")
 	if err := os.RemoveAll(outputDir); err != nil {
@@ -39,6 +54,7 @@ func Repack(binary RepackSet, config Config) (string, error) {
 		if err != nil {
 			return "", fmt.Errorf("unable to get size: %w", err)
 		}
+		imageSize = calculateImageSize(imageSize)
 
 		fileContext := filepath.Join(config.ImageOutputDir, "config", partition+"_file_contexts")
 		fsConfig := filepath.Join(config.ImageOutputDir, "config", partition+"_fs_config")
