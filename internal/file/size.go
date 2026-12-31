@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 )
 
-func DirectorySize(path string) (int64, error) {
-	var totalSize int64
+func DirectorySize(path string) (uint64, error) {
+	var totalSize uint64
 
 	err := filepath.WalkDir(path, func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
@@ -19,11 +19,11 @@ func DirectorySize(path string) (int64, error) {
 				return err
 			}
 
-			totalSize += info.Size()
+			totalSize += uint64(info.Size())
 		}
 
 		return nil
 	})
 
-	return totalSize, err
+	return uint64(totalSize), err
 }
