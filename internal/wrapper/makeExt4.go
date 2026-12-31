@@ -9,7 +9,7 @@ import (
 type ConfigExt4 struct {
 	ImageFileContext string
 	ImageFSConfig    string
-	ImageSize        int
+	ImageSize        uint64
 	ImageLabel       string
 	ImageMountpoint  string
 	ImageDir         string
@@ -22,7 +22,7 @@ func MakeExt4(binary string, config ConfigExt4) error {
 		"-J", "-T", "-1",
 		"-S", config.ImageFileContext,
 		"-C", config.ImageFSConfig,
-		"-l", strconv.Itoa(config.ImageSize),
+		"-l", strconv.FormatUint(config.ImageSize, 10),
 		"-L", config.ImageLabel,
 		"-a", config.ImageMountpoint,
 		config.OutputName,
