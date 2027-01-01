@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 
 	"github.com/Yustinia/hypr-port/internal/file"
+	"github.com/Yustinia/hypr-port/internal/model"
 	"github.com/Yustinia/hypr-port/internal/wrapper"
 )
 
@@ -17,14 +18,16 @@ type Config struct {
 }
 
 func checkExtractionOutput(outputDir string, partition string) error {
+	configKeys := model.ConfigKeys
+
 	if err := file.ValidateDirectory(filepath.Join(outputDir, partition)); err != nil {
 		return err
 	}
 
 	for _, suffix := range []string{
-		"_fs_config",
-		"_file_contexts",
-		"_fs_options",
+		configKeys.FS,
+		configKeys.File,
+		configKeys.Options,
 	} {
 		path := filepath.Join(outputDir, "config", partition+suffix)
 

@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 
 	"github.com/Yustinia/hypr-port/internal/file"
+	"github.com/Yustinia/hypr-port/internal/model"
 	"github.com/Yustinia/hypr-port/internal/wrapper"
 )
 
@@ -14,6 +15,7 @@ type Config struct {
 	Directory      string
 	ImageOutputDir string
 	Partitions     []string
+	Format         string
 }
 
 type RepackSet struct {
@@ -38,7 +40,31 @@ func calculateImageSize(directorySize uint64) uint64 {
 	return directorySize + headroom
 }
 
+func regenerateContext(binary RepackSet, config Config, partition string) error {
+	configDir := filepath.Join(config.ImageOutputDir, "config")
+
+	err := wrapper.GenerateFSConfig(binary.GenFSConfig, wrapper.ConfigFSConfig{
+		ImageDir:        filepath.Join(config.ImageOutputDir, partition),
+		ImageConfigFile: filepath.Join(configDir, model.FSConfigFile(partition)),
+	})
+	if err != nil {
+		return fmt.Errorf("generate fs config: %w", err)
+	}
+
+	err = wrapper.GenerateFileContext(binary.GenFileContext, wrapper.ConfigFileContext{
+		ImageDir:         filepath.Join(config.ImageOutputDir, partition),
+		ImageFormat:      config.Format,
+		ImageContextFile: filepath.Join(configDir, model.FileContextFile(partition)),
+	})
+	if err != nil {
+		return fmt.Errorf("generate file context: %w", err)
+	}
+
+	return nil
+}
+
 func Repack(binary RepackSet, config Config) (string, error) {
+	configDir := filepath.Join(config.ImageOutputDir, "config")
 	outputDir := filepath.Join(config.Directory, "repack")
 	if err := os.RemoveAll(outputDir); err != nil {
 		return "", err
@@ -56,13 +82,16 @@ func Repack(binary RepackSet, config Config) (string, error) {
 		}
 		imageSize = calculateImageSize(imageSize)
 
-		fileContext := filepath.Join(config.ImageOutputDir, "config", partition+"_file_contexts")
-		fsConfig := filepath.Join(config.ImageOutputDir, "config", partition+"_fs_config")
+		fsConfig := filepath.Join(configDir, model.FSConfigFile(partition))
+		fileContext := filepath.Join(configDir, model.FileContextFile(partition))
 
 		log.Printf("repacking %s", imageDir)
 		log.Printf("image size: %d", imageSize)
-		log.Printf("%s_file_context: %s", partition, fileContext)
-		log.Printf("%s_fs_config: %s", partition, fsConfig)
+
+		if err := regenerateContext(binary, config, partition); err != nil {
+			return "", fmt.Errorf("failed to generate for %s: %w", partition, err)
+		}
+		log.Printf("regenerated context for %s", partition)
 
 		err = wrapper.MakeExt4(
 			binary.MakeExt4,
@@ -79,6 +108,7 @@ func Repack(binary RepackSet, config Config) (string, error) {
 		if err != nil {
 			return "", fmt.Errorf("repacking %s: %w", imageDir, err)
 		}
+		log.Printf("repacked %s to ext4", partition)
 
 		// add checkRepackOutput
 	}
