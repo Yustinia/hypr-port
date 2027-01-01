@@ -187,6 +187,17 @@ func run() error {
 		}
 
 		log.Printf("resized %s partitions to minimum: %s", rom.name, repackDir)
+
+		// repair and verify the resized image
+		err = fsck.Fsck(binaries.E2fsck, fsck.Config{
+			ImageDirectory: repackDir,
+			Partitions:     rom.partitions,
+		})
+		if err != nil {
+			return fmt.Errorf("%s: %w", rom.name, err)
+		}
+
+		log.Printf("checked resized partitions of %s: %s", rom.name, repackDir)
 	}
 
 	return nil
