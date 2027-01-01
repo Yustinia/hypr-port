@@ -50,6 +50,7 @@ func regenerateContext(binary RepackSet, config Config, partition string) error 
 	if err != nil {
 		return fmt.Errorf("generate fs config: %w", err)
 	}
+	log.Printf("regenerated %s", model.FSConfigFile(partition))
 
 	err = wrapper.GenerateFileContext(binary.GenFileContext, wrapper.ConfigFileContext{
 		ImageDir:         filepath.Join(config.ImageOutputDir, partition),
@@ -59,6 +60,7 @@ func regenerateContext(binary RepackSet, config Config, partition string) error 
 	if err != nil {
 		return fmt.Errorf("generate file context: %w", err)
 	}
+	log.Printf("regenerated %s", model.FileContextFile(partition))
 
 	return nil
 }
@@ -91,7 +93,7 @@ func Repack(binary RepackSet, config Config) (string, error) {
 		if err := regenerateContext(binary, config, partition); err != nil {
 			return "", fmt.Errorf("failed to generate for %s: %w", partition, err)
 		}
-		log.Printf("regenerated context for %s", partition)
+		log.Printf("successfully generated context for %s", partition)
 
 		err = wrapper.MakeExt4(
 			binary.MakeExt4,
@@ -108,7 +110,7 @@ func Repack(binary RepackSet, config Config) (string, error) {
 		if err != nil {
 			return "", fmt.Errorf("repacking %s: %w", imageDir, err)
 		}
-		log.Printf("repacked %s to ext4", partition)
+		log.Printf("repacked %s to %s", partition, model.PartitionFormat.EXT4)
 
 		// add checkRepackOutput
 	}
