@@ -2,6 +2,7 @@ package resize
 
 import (
 	"fmt"
+	"log"
 	"path/filepath"
 
 	"github.com/Yustinia/hypr-port/internal/wrapper"
@@ -21,6 +22,8 @@ func Resize(binary string, config Config) error {
 		}); err != nil {
 			return fmt.Errorf("resizing %s: %w", image, err)
 		}
+
+		log.Printf("resizing %s", image)
 	}
 
 	return nil
