@@ -26,21 +26,6 @@ func checkDirectory(path string, prefix string) error {
 
 }
 
-func checkInput(dir string, partitions []string) (preflight.InputType, error) {
-	inputType, err := preflight.DetectInputType(dir, partitions)
-	if err != nil {
-		return "", err
-	}
-
-	if inputType == preflight.InputPartitions {
-		if err := preflight.CheckMissingImages(dir, partitions); err != nil {
-			return "", err
-		}
-	}
-
-	return inputType, nil
-}
-
 func run() error {
 	wd, err := os.Getwd()
 	if err != nil {
@@ -69,12 +54,12 @@ func run() error {
 	}
 
 	// obtain input type of host and port
-	hostInputType, err := checkInput(opts.HostDirectory, model.HostPartitions)
+	hostInputType, err := preflight.DetectInputType(opts.HostDirectory)
 	if err != nil {
 		return fmt.Errorf("host: %w", err)
 	}
 
-	portInputType, err := checkInput(opts.PortDirectory, model.PortPartitions)
+	portInputType, err := preflight.DetectInputType(opts.PortDirectory)
 	if err != nil {
 		return fmt.Errorf("port: %w", err)
 	}
