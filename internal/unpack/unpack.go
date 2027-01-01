@@ -5,6 +5,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/Yustinia/hypr-port/internal/preflight"
 	"github.com/Yustinia/hypr-port/internal/wrapper"
@@ -24,6 +25,7 @@ type UnpackSet struct {
 
 func unpackPayload(binary UnpackSet, config Config, outputDir string) error {
 	log.Printf("extracting partitions from payload.bin in %s", config.Directory)
+	log.Printf("partitions: %s", strings.Join(config.Partitions, ", "))
 
 	err := wrapper.PayloadDumper(binary.PayloadDumper, wrapper.ConfigPayload{
 		PayloadFile: filepath.Join(config.Directory, "payload.bin"),
@@ -39,6 +41,7 @@ func unpackPayload(binary UnpackSet, config Config, outputDir string) error {
 
 func unpackSuperRaw(binary UnpackSet, config Config, outputDir string) error {
 	log.Printf("extracting partitions from super.img in %s", config.Directory)
+	log.Printf("partitions: %s", strings.Join(config.Partitions, ", "))
 
 	err := wrapper.SuperUnpack(binary.Lpunpack, wrapper.ConfigSuper{
 		SuperInput: filepath.Join(config.Directory, "super.img"),
