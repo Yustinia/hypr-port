@@ -15,10 +15,7 @@ var PortPartitions = []string{
 	"mi_ext",
 }
 
-var PartitionFormat = struct {
-	EXT4  string
-	EROFS string
-}{
-	EXT4:  "ext4",
-	EROFS: "erofs",
-}
+const (
+	EXT4  string = "ext4"
+	EROFS string = "erofs"
+)

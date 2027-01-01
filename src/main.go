@@ -144,7 +144,7 @@ func run() error {
 			Directory:      rom.directory,
 			ImageOutputDir: extractDir,
 			Partitions:     rom.partitions,
-			Format:         model.PartitionFormat.EXT4,
+			Format:         model.EXT4,
 		})
 		if err != nil {
 			return fmt.Errorf("%s: %w", rom.name, err)

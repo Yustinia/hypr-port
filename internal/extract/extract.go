@@ -18,16 +18,14 @@ type Config struct {
 }
 
 func checkExtractionOutput(outputDir string, partition string) error {
-	configKeys := model.ConfigKeys
-
 	if err := file.ValidateDirectory(filepath.Join(outputDir, partition)); err != nil {
 		return err
 	}
 
 	for _, suffix := range []string{
-		configKeys.FS,
-		configKeys.File,
-		configKeys.Options,
+		string(model.FSConfig),
+		string(model.FileContext),
+		string(model.FSOptions),
 	} {
 		path := filepath.Join(outputDir, "config", partition+suffix)
 

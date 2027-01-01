@@ -1,23 +1,21 @@
 package model
 
-var ConfigKeys = struct {
-	FS      string
-	File    string
-	Options string
-}{
-	FS:      "_fs_config",
-	File:    "_file_contexts",
-	Options: "_fs_options",
-}
+type ConfigKey string
+
+const (
+	FSConfig    ConfigKey = "_fs_config"
+	FileContext ConfigKey = "_file_contexts"
+	FSOptions   ConfigKey = "_fs_options"
+)
 
 func FSConfigFile(partition string) string {
-	return partition + ConfigKeys.FS
+	return partition + string(FSConfig)
 }
 
 func FileContextFile(partition string) string {
-	return partition + ConfigKeys.File
+	return partition + string(FileContext)
 }
 
 func OptionsFile(partition string) string {
-	return partition + ConfigKeys.Options
+	return partition + string(FSOptions)
 }

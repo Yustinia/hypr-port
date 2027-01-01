@@ -110,7 +110,7 @@ func Repack(binary RepackSet, config Config) (string, error) {
 		if err != nil {
 			return "", fmt.Errorf("repacking %s: %w", imageDir, err)
 		}
-		log.Printf("repacked %s to %s", partition, model.PartitionFormat.EXT4)
+		log.Printf("repacked %s to %s", partition, model.EXT4)
 
 		// add checkRepackOutput
 	}
