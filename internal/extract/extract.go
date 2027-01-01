@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 
 	"github.com/Yustinia/hypr-port/internal/file"
+	"github.com/Yustinia/hypr-port/internal/model"
 	"github.com/Yustinia/hypr-port/internal/wrapper"
 )
 
@@ -22,9 +23,9 @@ func checkExtractionOutput(outputDir string, partition string) error {
 	}
 
 	for _, suffix := range []string{
-		"_fs_config",
-		"_file_contexts",
-		"_fs_options",
+		string(model.FSConfig),
+		string(model.FileContext),
+		string(model.FSOptions),
 	} {
 		path := filepath.Join(outputDir, "config", partition+suffix)
 

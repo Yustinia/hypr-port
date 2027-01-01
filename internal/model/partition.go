@@ -14,3 +14,8 @@ var PortPartitions = []string{
 	"system",
 	"mi_ext",
 }
+
+const (
+	EXT4  string = "ext4"
+	EROFS string = "erofs"
+)
