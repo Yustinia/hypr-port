@@ -86,7 +86,7 @@ func run() error {
 		return err
 	}
 
-	// print status
+	// print host and port directory and input type
 	log.Printf("host:		%s (%s)\n", opts.HostDirectory, hostInputType)
 	log.Printf("port:		%s (%s)\n", opts.PortDirectory, portInputType)
 	log.Printf("output:		%s\n", opts.OutputDirectory)
@@ -128,7 +128,7 @@ func run() error {
 
 	// loop through host and port roms
 	for _, rom := range roms {
-		// unpack partition images from payload or super
+		// unpack partition images from payload or super (raw)
 		imageDirectory, err := unpack.Unpack(unpackBinaries, unpack.Config{
 			Directory:  rom.directory,
 			InputType:  rom.inputType,
@@ -138,6 +138,9 @@ func run() error {
 			return fmt.Errorf("%s: %w", rom.name, err)
 		}
 
+		log.Printf("partition directory of %s: %s", rom.name, imageDirectory)
+
+		// extract the partitions and return the extract directory
 		extractDir, err := extract.Extract(binaries.ExtractErofs, extract.Config{
 			Directory:      rom.directory,
 			ImageDirectory: imageDirectory,
@@ -147,11 +150,16 @@ func run() error {
 			return fmt.Errorf("%s: %w", rom.name, err)
 		}
 
-		_, err = repack.Repack(repackBinaries, repack.Config{
+		log.Printf("extracted partitions of %s: %s", rom.name, extractDir)
+
+		// repack the extracted partitions and return the repack directory
+		repackDir, err := repack.Repack(repackBinaries, repack.Config{
 			Directory:      rom.directory,
 			ImageOutputDir: extractDir,
 			Partitions:     rom.partitions,
 		})
+
+		log.Printf("repacked partitions of %s: %s", rom.name, repackDir)
 	}
 
 	return nil
