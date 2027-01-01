@@ -158,6 +158,9 @@ func run() error {
 			ImageOutputDir: extractDir,
 			Partitions:     rom.partitions,
 		})
+		if err != nil {
+			return fmt.Errorf("%s: %w", rom.name, err)
+		}
 
 		log.Printf("repacked partitions of %s: %s", rom.name, repackDir)
 	}
