@@ -13,6 +13,7 @@ import (
 	"github.com/Yustinia/hypr-port/internal/model"
 	"github.com/Yustinia/hypr-port/internal/preflight"
 	"github.com/Yustinia/hypr-port/internal/repack"
+	"github.com/Yustinia/hypr-port/internal/resize"
 	"github.com/Yustinia/hypr-port/internal/unpack"
 )
 
@@ -175,6 +176,17 @@ func run() error {
 		}
 
 		log.Printf("checked partitions of %s: %s", rom.name, repackDir)
+
+		// resize the partition image to minimum for conserve space
+		err = resize.Resize(binaries.Resize2fs, resize.Config{
+			ImageDirectory: repackDir,
+			Partitions:     rom.partitions,
+		})
+		if err != nil {
+			return fmt.Errorf("%s: %w", rom.name, err)
+		}
+
+		log.Printf("resized %s partitions to minimum: %s", rom.name, repackDir)
 	}
 
 	return nil
