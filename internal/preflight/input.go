@@ -11,9 +11,8 @@ import (
 type InputType string
 
 const (
-	InputPayload    InputType = "payload.bin"
-	InputSuperRaw   InputType = "super.img (raw)"
-	InputPartitions InputType = "partition images"
+	InputPayload  InputType = "payload.bin"
+	InputSuperRaw InputType = "super.img (raw)"
 )
 
 func ifExists(path string) (bool, error) {
@@ -29,24 +28,7 @@ func ifExists(path string) (bool, error) {
 	return true, nil
 }
 
-func findPartitionImages(dir string, partitions []string) ([]string, error) {
-	var images []string
-
-	for _, partition := range partitions {
-		found, err := ifExists(filepath.Join(dir, partition))
-		if err != nil {
-			return nil, err
-		}
-
-		if found {
-			images = append(images, partition)
-		}
-	}
-
-	return images, nil
-}
-
-func DetectInputType(dir string, partitions []string) (InputType, error) {
+func DetectInputType(dir string) (InputType, error) {
 	var found []InputType
 
 	hasPayload, err := ifExists(filepath.Join(dir, "payload.bin"))
@@ -65,17 +47,8 @@ func DetectInputType(dir string, partitions []string) (InputType, error) {
 		found = append(found, InputSuperRaw)
 	}
 
-	images, err := findPartitionImages(dir, partitions)
-	if err != nil {
-		return "", err
-	}
-
-	if len(images) > 0 {
-		found = append(found, InputPartitions)
-	}
-
 	if len(found) == 0 {
-		return "", errors.New("no payload.bin, super.img, or partition images found")
+		return "", errors.New("no payload.bin or super.img found")
 	}
 
 	if len(found) > 1 {
