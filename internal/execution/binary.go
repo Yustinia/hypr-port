@@ -60,12 +60,11 @@ func (binaries configExecutables) Check() error {
 
 		if err != nil || info.IsDir() || info.Mode().Perm()&0o111 == 0 {
 			unusable = append(unusable, path)
-			continue
 		}
+	}
 
-		if len(unusable) > 0 {
-			return fmt.Errorf("missing or not executable: %s", strings.Join(unusable, ", "))
-		}
+	if len(unusable) > 0 {
+		return fmt.Errorf("missing or not executable: %s", strings.Join(unusable, ", "))
 	}
 
 	return nil
