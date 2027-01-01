@@ -9,6 +9,7 @@ import (
 	"github.com/Yustinia/hypr-port/internal/execution"
 	"github.com/Yustinia/hypr-port/internal/extract"
 	"github.com/Yustinia/hypr-port/internal/file"
+	"github.com/Yustinia/hypr-port/internal/fsck"
 	"github.com/Yustinia/hypr-port/internal/model"
 	"github.com/Yustinia/hypr-port/internal/preflight"
 	"github.com/Yustinia/hypr-port/internal/repack"
@@ -163,6 +164,17 @@ func run() error {
 		}
 
 		log.Printf("repacked partitions of %s: %s", rom.name, repackDir)
+
+		// repair and verify the repacked images
+		err = fsck.Fsck(binaries.E2fsck, fsck.Config{
+			ImageDirectory: repackDir,
+			Partitions:     rom.partitions,
+		})
+		if err != nil {
+			return fmt.Errorf("%s: %w", rom.name, err)
+		}
+
+		log.Printf("checked partitions of %s: %s", rom.name, repackDir)
 	}
 
 	return nil
