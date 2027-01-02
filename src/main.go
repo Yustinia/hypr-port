@@ -23,7 +23,6 @@ func checkDirectory(path string, prefix string) error {
 	}
 
 	return file.ValidateDirectoryPrefix(path, prefix)
-
 }
 
 func run() error {
