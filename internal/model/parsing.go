@@ -26,10 +26,17 @@ type Copy struct {
 	Items []FileOperation `toml:items`
 }
 
+type ConflictMode string
+
+const (
+	ConflictOverwrite ConflictMode = "overwrite"
+	ConflictSkip      ConflictMode = "skip"
+)
+
 type FileOperation struct {
-	From      string `toml:from`
-	To        string `toml:to`
-	Overwrite string `toml:overwrite`
+	From     string       `toml:from`
+	To       string       `toml:to`
+	Conflict ConflictMode `toml:overwrite`
 }
 
 type BuildPropEntry struct {
