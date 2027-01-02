@@ -1,1 +1,26 @@
-# purge config
+version = 1
+
+[device]
+host = "munch"
+port = "munch"
+
+[packages]
+remove = [
+  "com.package.name",
+]
+
+# conflict = overwrite, skip
+
+[move]
+items = [{ from = "host:/product/etc/device_features/mumch.xml", to = "port:/product/etc/device_features/", conflict = "overwrite" }]
+
+[copy]
+items = [{ from = "host:/product/overlay/AospFrameworkResOverlay.apk", to = "port:/product/overlay/", conflict = "overwrite" }, { from = "host:/product/overlay/DevicesOverlay.apk", to = "port:/product/overlay", conflict = "overwrite" }]
+
+[[build_prop]]
+target = "port" # refers to device.port
+partition = "product"
+lines = [
+  "ro.sf.lcd_density=440",
+  "persist.miui.density_v2=440",
+]
