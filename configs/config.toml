@@ -2,25 +2,17 @@ version = 1
 
 [packages]
 remove = [
-"com.package.name",
+  "com.package.name",
 ]
 
 [move]
-items = {
-    from = "host:/product/etc/device_features/mumch.xml", to = "port:/product/etc/device_features/"
-}
+items = { from = "host:/product/etc/device_features/mumch.xml", to = "port:/product/etc/device_features/" }
 
 [copy]
-items = {
-    from = "host:/product/etc/device_features/mumch.xml", to = "port:/product/etc/device_features/"
-}
+items = { from = "host:/product/etc/device_features/mumch.xml", to = "port:/product/etc/device_features/" }
 
 [replace]
-items = {
-    from = "host:/product/overlay/AospFrameworkResOverlay.apk", to ="port:/product/overlay/"
-}
+items = { from = "host:/product/overlay/AospFrameworkResOverlay.apk", to = "port:/product/overlay/" }
 
 [build_prop.product]
-append = {
-    port = "ro.sf.lcd_density=440"
-}
+append = { port = "ro.sf.lcd_density=440" }
