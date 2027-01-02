@@ -1,7 +1,7 @@
 version = 1
 
 [device]
-host = "mumch"
+host = "munch"
 port = "munch"
 
 [packages]
