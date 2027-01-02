@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
+	"github.com/Yustinia/hypr-port/internal/config"
 	"github.com/Yustinia/hypr-port/internal/execution"
 	"github.com/Yustinia/hypr-port/internal/extract"
 	"github.com/Yustinia/hypr-port/internal/file"
@@ -31,9 +32,15 @@ func run() error {
 		return fmt.Errorf("cannot find working directory: %w", err)
 	}
 
+	// obtain config.toml values
+	cfg, err := config.LoadConfig(filepath.Join(filepath.Join(wd, "configs", "config.toml")))
+	if err != nil {
+		return err
+	}
+
 	// establish directories
-	workHost := filepath.Join(wd, "work", "host_munch")
-	workPort := filepath.Join(wd, "work", "port_munch")
+	workHost := filepath.Join(wd, "work", "host_"+cfg.Device.Host)
+	workPort := filepath.Join(wd, "work", "port_"+cfg.Device.Port)
 	outputDir := filepath.Join(wd, "out")
 
 	// set options
