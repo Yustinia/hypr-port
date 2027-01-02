@@ -12,7 +12,7 @@ remove = [
 # conflict = overwrite, skip
 
 [move]
-items = { from = "host:/product/etc/device_features/mumch.xml", to = "port:/product/etc/device_features/", conflict = "overwrite" }
+items = [{ from = "host:/product/etc/device_features/mumch.xml", to = "port:/product/etc/device_features/", conflict = "overwrite" }]
 
 [copy]
 items = [{ from = "host:/product/overlay/AospFrameworkResOverlay.apk", to = "port:/product/overlay/", conflict = "overwrite" }, { from = "host:/product/overlay/DevicesOverlay.apk", to = "port:/product/overlay", conflict = "overwrite" }]
